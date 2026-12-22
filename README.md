@@ -101,3 +101,13 @@ cargo run -p violet-cli -- install tally .\my-app\main.py --title "Tally" --mani
 - [x] **Phase 2 (Desktop UI):** **Tauri v2** desktop app in `apps/desktop/` with QR pairing, live connection status, chat, installed apps/sideloader, and pluggable AI settings.
 - [ ] **Phase 3 (App Builder):** Agentic app-building loop (prompt → generate Python or `aarch64` Rust VioletOS app → compile/validate → stream to phone with live `builds` snapshot sync).
 - [ ] **Phase 4 (Voice Pipeline & Keyring):** Decode `0x22`/`0x23` mic audio, run VAD + ASR + 24 kHz TTS (`0x21`/`0x24`), and store Ed25519 keys in Windows Credential Manager (`keyring`).
+
+---
+
+## Status & Upstream Alignment
+
+> **Work in progress:** Protocol compatibility is currently verified against an in-process Chariot relay and mock VioletOS phone (`crates/violet-proto/tests/e2e.rs`) matching upstream `docs/agent-protocol.md` and `apps/open/agent/src/`; physical handset testing is planned as soon as hardware arrives.
+
+## License
+
+Dual-licensed under either [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) at your option.

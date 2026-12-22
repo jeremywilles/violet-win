@@ -1,0 +1,24 @@
+[package]
+name = "violet-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust implementation of the VioletOS Agent companion protocol"
+
+[dependencies]
+chacha20poly1305.workspace = true
+ed25519-dalek.workspace = true
+flate2.workspace = true
+futures-util.workspace = true
+hkdf.workspace = true
+hmac.workspace = true
+if-addrs.workspace = true
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+tracing.workspace = true
+x25519-dalek.workspace = true

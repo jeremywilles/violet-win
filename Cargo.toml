@@ -4,6 +4,7 @@ members = [
     "crates/violet-proto",
     "crates/violet-ai",
     "crates/violet-cli",
+    "crates/violet-mock-phone",
 ]
 exclude = [
     "apps/desktop/src-tauri",

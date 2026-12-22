@@ -14,10 +14,11 @@ An open-source, pure-Rust companion client for **[VioletOS](https://github.com/I
 │   │   ├── direct.rs   # Direct UDP path (RFC 5389 STUN, hole punching, HMAC-tagged go-back-N fragments)
 │   │   ├── package.rs  # App packaging (VMF1 manifest footer, raw DEFLATE, SHA-256, 14 KiB chunking)
 │   │   └── session.rs  # High-level PhoneLink state machine + relay/direct failover
-│   ├── violet-ai/      # Pluggable AI provider trait (OpenAI / Ollama / Anthropic / Codex CLI)
-│   └── violet-cli/     # Headless CLI (`violet pair`, `connect`, `apps`, `install`, `whoami`, `unpair`)
+│   ├── violet-ai/        # Pluggable AI provider trait (OpenAI / Ollama / Anthropic / Codex CLI)
+│   ├── violet-cli/       # Headless CLI (`violet pair`, `connect`, `apps`, `install`, `whoami`, `unpair`)
+│   └── violet-mock-phone/ # Interactive VioletOS mock phone simulator + optional local Chariot relay
 └── apps/
-    └── desktop/        # Reserved for Tauri v2 desktop UI linking `violet-proto` + `violet-ai`
+    └── desktop/          # Tauri v2 + React desktop UI linking `violet-proto` + `violet-ai`
 ```
 
 ---
@@ -90,6 +91,26 @@ cargo run -p violet-cli -- apps
 
 # Package & install a Python script (or Linux ARM binary) onto the phone
 cargo run -p violet-cli -- install tally .\my-app\main.py --title "Tally" --manifest .\my-app\manifest.txt
+```
+
+---
+
+## Testing Without Hardware (`violet-mock-phone`)
+
+You can test the full VioletWin desktop app end-to-end before your physical handset arrives:
+
+1. Start the desktop app (`cd apps\desktop; pnpm tauri dev`), open **Violet Phone**, and click **Generate Pairing QR**.
+2. Copy the `violet-agent:1?...&o=m` URI shown under the QR code and pass it to the mock phone in a second terminal:
+   ```powershell
+   cargo run -p violet-mock-phone -- pair "violet-agent:1?..."
+   ```
+3. Watch **VioletWin** pair, establish the encrypted session, upgrade to **Direct UDP**, and populate **Phone Apps** with the mock handset's virtual `/apps`.
+4. Type messages in the mock phone REPL (or `/llm <prompt>`, `/apps`, `/direct`) and try sideloading a `.py` file from **Phone Apps → Install to Phone**!
+
+For completely offline localhost testing (or testing HTTP long-poll fallback with `--poll-only`), run the built-in local relay in a third terminal and set VioletWin's Relay URL to `http://127.0.0.1:8787`:
+
+```powershell
+cargo run -p violet-mock-phone -- relay --port 8787
 ```
 
 ---
